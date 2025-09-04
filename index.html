@@ -1,423 +1,285 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Ball Boxes — Aesthetic & Fixed Tokens</title>
-<style>
-  :root{
-    --bg: #212121;
-    --panel: #262e3b;
-    --surface: #1f1f1f;
-    --text: #ffffff;
-    --muted: #a9abb3;
-    /* updated richer red aesthetic you requested */
-    --red: #d32f2f;       /* deep red */
-    --red-light: #ff5252; /* lighter red accent */
-    --round: 14px;
-    --gap: 14px;
-  }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ball Boxes</title>
+  <link rel="stylesheet" href="./style.css" />
 
-  /* Reset & page center */
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    margin:0;
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:var(--bg);
-    color:var(--text);
-    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
-    padding:18px;
-    -webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;
-  }
+    <!-- icon -->
 
-  /* Container - scrollable inside when screen is small */
-  .container{
-    width:100%;
-    max-width:1100px;
-    max-height:95vh;
-    overflow:auto;
-    background:var(--panel);
-    border-radius:calc(var(--round) + 2px);
-    padding:18px;
-    display:flex;
-    flex-direction:column;
-    gap:14px;
-    border:1px solid rgba(255,255,255,0.03);
-  }
+    <link rel="icon" href="./IMG/ball.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Work+Sans:ital,wght@0,100..900;1,100..900&family=Zeyada&display=swap"
+      rel="stylesheet"
+    />
 
-  /* Header */
-  .header{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-  }
-  .brand{ display:flex; align-items:center; gap:12px; }
-  .logo{
-    width:56px; height:56px; border-radius:12px;
-    display:grid; place-items:center; font-weight:900; font-size:18px;
-    background: linear-gradient(90deg, var(--red), var(--red-light));
-    color:var(--surface);
-  }
-  .title{ font-size:18px; font-weight:900; color:var(--text) }
-  .subtitle{ color:var(--muted); font-size:13px; margin-top:4px }
+    <!-- font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
 
-  /* Description (only choice list) */
-  .description{
-    background:var(--surface);
-    padding:12px;
-    border-radius:10px;
-    color:var(--text);
-    font-size:14px;
-    border:1px solid rgba(255,255,255,0.03);
-  }
-  .desc-title{ font-weight:900; margin-bottom:6px }
-  .desc-list{ color:var(--muted); font-size:13px; margin-left:16px; margin-top:6px }
 
-  /* Controls */
-  .controls{
-    display:flex;
-    gap:10px;
-    align-items:center;
-    flex-wrap:wrap;
-  }
-  .field{
-    display:flex;
-    gap:8px;
-    align-items:center;
-    background:var(--surface);
-    padding:8px 10px;
-    border-radius:10px;
-    border:1px solid rgba(255,255,255,0.03);
-  }
-  label{ color:var(--muted); font-weight:800; font-size:12px; text-transform:uppercase }
-  input[type=number]{
-    width:120px;
-    border:0;
-    background:transparent;
-    color:var(--text);
-    font-size:15px;
-    padding:4px;
-    outline:none;
-  }
-  .btn{
-    padding:10px 12px;
-    border-radius:10px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
-    border:1px solid rgba(255,255,255,0.04);
-    color:var(--text);
-    font-weight:900;
-    cursor:pointer;
-    text-transform:uppercase;
-  }
-  .btn.primary{ background: linear-gradient(90deg, var(--red), var(--red-light)); color:var(--surface) }
-  .btn.ghost{ background:transparent; border:1px dashed rgba(255,255,255,0.03); color:var(--muted) }
-  .btn:active{ transform: translateY(1px) }
-  .btn:focus, input[type=number]:focus { outline:3px solid rgba(211,47,47,0.12); outline-offset:3px }
 
-  /* Main grid */
-  .main{ display:flex; flex-direction:column; gap:12px }
-  .grid{
-    display:grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap:var(--gap);
-    align-items:start;
-  }
-  .card{
-    background:var(--surface);
-    border-radius:10px;
-    padding:12px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    border:1px solid rgba(255,255,255,0.03);
-    min-height:150px;
-  }
-  .card-head{ display:flex; align-items:center; justify-content:space-between; gap:8px }
-  .badge{ width:44px; height:44px; border-radius:10px; display:grid; place-items:center; font-weight:900; background:var(--panel); color:var(--text) }
-  .box-name{ font-weight:900; font-size:14px; color:var(--text); text-transform:uppercase }
-  .box-hint{ font-size:12px; color:var(--muted) }
 
-  /* TOKEN (round) — CENTERING FIXES: use flex, smaller border, inner padding */
-  .row{ display:flex; gap:12px; align-items:center; justify-content:space-between }
-  .token{
-    width:76px;                /* slightly larger so numbers never touch edges */
-    height:76px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;    /* perfect center both axes */
-    background: linear-gradient(180deg, var(--panel), var(--surface));
-    border:2px solid rgba(255,255,255,0.06); /* thinner border avoids clipping */
-    box-shadow: 0 8px 22px rgba(0,0,0,0.5);
-    flex:0 0 auto;
-    padding:6px;               /* inner breathing room so value not clipped */
-    overflow:visible;          /* ensure inner content visible */
-  }
-  .value{
-    font-size:20px;
-    font-weight:900;
-    line-height:1;
-    color:var(--text);
-    display:inline-block;
-    text-align:center;
-    white-space:nowrap;
-    padding:2px 6px;           /* padding ensures text doesn't touch circle edge */
-    border-radius:8px;
-    background:transparent;
-  }
-  .value.important{ text-transform:uppercase; letter-spacing:0.4px }
-
-  /* token aesthetics for each box (violet/orange/green/white) */
-  .token.violet { background: linear-gradient(180deg, rgba(124,77,255,0.95), rgba(92,53,177,0.88)); }
-  .token.orange { background: linear-gradient(180deg, rgba(255,152,0,0.95), rgba(251,140,0,0.88)); }
-  .token.green  { background: linear-gradient(180deg, rgba(102,187,106,0.95), rgba(46,125,50,0.88)); }
-  .token.white  { background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(245,245,245,0.98)); border:1px solid rgba(0,0,0,0.06); }
-  .token.white .value { color: #111; } /* dark text on white token */
-
-  /* Progress & meta */
-  .progress-wrap{ flex:1; min-width:0 }
-  .progress-bg{ height:12px; border-radius:999px; background:var(--panel); overflow:hidden; border:1px solid rgba(255,255,255,0.03) }
-  .progress-bar{ height:100%; width:0%; background: linear-gradient(90deg, var(--red), var(--red-light)); transition:width 420ms ease }
-  .meta{ display:flex; justify-content:space-between; color:var(--muted); font-size:13px }
-
-  /* set pill */
-  .pill{ display:inline-block; padding:4px 8px; border-radius:999px; background: linear-gradient(90deg, var(--red), var(--red-light)); color:var(--surface); font-weight:900; font-size:11px; text-transform:uppercase }
-
-  /* Summary */
-  .summary{ display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:13px; gap:12px }
-
-  /* Responsive tweaks */
-  @media (max-width:720px){
-    .header{ flex-direction:column; align-items:flex-start; gap:10px }
-    .controls{ width:100%; justify-content:flex-start }
-    .token{ width:64px; height:64px }
-    .badge{ width:40px; height:40px }
-    input[type=number]{ width:90px }
-  }
-  @media (max-width:420px){
-    .token{ width:56px; height:56px; }
-    .value{ font-size:18px }
-    input[type=number]{ width:80px }
-  }
-</style>
+  
 </head>
 <body>
-  <div class="container" role="application" aria-label="Ball Boxes application">
-    <div class="header" role="banner">
-      <div class="brand">
-        <div class="logo">BB</div>
-        <div>
-          <div class="title">Ball Boxes</div>
-          <div class="subtitle">Aesthetic tokens, improved red, fixed token clipping</div>
-        </div>
-      </div>
-      <!-- intentionally minimal right side -->
-    </div>
+  <div id="root"></div>
 
-    <div class="description" role="region" aria-label="description">
-      <div class="desc-title">Description</div>
-      <div class="desc-list">
-        <ol>
-          <li><strong>Choice 1:</strong> Double all</li>
-          <li><strong>Choice 2:</strong> Empty consecutive → push</li>
-          <li><strong>Choice 3:</strong> Odd → Even</li>
-        </ol>
-      </div>
-    </div>
+  <!-- React + ReactDOM + Babel CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
-    <div class="controls" role="region" aria-label="controls">
-      <div class="field" aria-hidden="false">
-        <label for="initial">Initial</label>
-        <input id="initial" type="number" min="0" placeholder="0" aria-label="initial value" />
-      </div>
+  <script type="text/babel">
+    const { useState, useMemo } = React;
 
-      <button class="btn primary" id="setBtn" aria-label="set initial">Set</button>
+    /* Color definitions (keys used by logic) */
+    const COLORS = {
+      violet: { key: 'violet', label: 'Violet', cls: 'violet', cssVar: '--violet' },
+      orange: { key: 'orange', label: 'Orange', cls: 'orange', cssVar: '--orange-ball' },
+      green: { key: 'green', label: 'Green', cls: 'green', cssVar: '--green-ball' },
+      white: { key: 'white', label: 'White', cls: 'white', cssVar: '--white-ball' },
+    };
 
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn" id="c1" aria-label="choice one">Choice 1</button>
-        <button class="btn" id="c2" aria-label="choice two">Choice 2</button>
-        <button class="btn" id="c3" aria-label="choice three">Choice 3</button>
-        <button class="btn ghost" id="undo" aria-label="undo last action">Undo</button>
-        <button class="btn ghost" id="reset" aria-label="reset">Reset</button>
-      </div>
-    </div>
+    const initialTemplate = [
+      { id: 'A', title: 'BOX A', slot: 'Box 1', color: COLORS.violet.key, items: {} },
+      { id: 'B', title: 'BOX B', slot: 'Box 2', color: COLORS.orange.key, items: {} },
+      { id: 'C', title: 'BOX C', slot: 'Box 3', color: COLORS.green.key, items: {} },
+      { id: 'D', title: 'BOX D', slot: 'Box 4', color: COLORS.white.key, items: {} },
+    ];
 
-    <div class="main">
-      <div class="grid" id="grid" aria-live="polite"></div>
+    // deep clone helper (robust)
+    const cloneState = (s) => JSON.parse(JSON.stringify(s));
 
-      <div class="summary" aria-hidden="false">
-        <div id="summaryText">Total: 0 • Max: 0</div>
-        <div style="color:var(--muted);font-size:13px"></div>
-      </div>
-    </div>
-  </div>
+    function App(){
+      const [boxes, setBoxes] = useState(cloneState(initialTemplate));
+      const [input, setInput] = useState('');
+      const [history, setHistory] = useState([]); // array of full states for undo
+      const [maxTotal, setMaxTotal] = useState(0);
 
-<script>
-  // Box metadata & token class for aesthetics
-  const BOX_META = [
-    { id:'A', label:'Violet', tokenClass:'violet' },
-    { id:'B', label:'Orange', tokenClass:'orange' },
-    { id:'C', label:'Green',  tokenClass:'green'  },
-    { id:'D', label:'White',  tokenClass:'white'  }
-  ];
+      const totalAll = useMemo(() => {
+        return boxes.reduce((acc,b) => acc + Object.values(b.items).reduce((s,x) => s + x, 0), 0);
+      }, [boxes]);
 
-  // state
-  let boxes = [0,0,0,0];          // start all zeros
-  let setFlags = [false,false,false,false]; // show SET pill after Set
-  const MAX_HISTORY = 10;
-  const history = []; // history stack for undo
+      // push current state to history before making a change
+      function pushHistory() {
+        setHistory(h => {
+          const copy = [...h, cloneState(boxes)];
+          return copy.slice(-50); // keep up to 50 steps
+        });
+      }
 
-  // DOM refs
-  const grid = document.getElementById('grid');
-  const summaryText = document.getElementById('summaryText');
-  const initialInput = document.getElementById('initial');
-  const setBtn = document.getElementById('setBtn');
-  const c1 = document.getElementById('c1');
-  const c2 = document.getElementById('c2');
-  const c3 = document.getElementById('c3');
-  const undoBtn = document.getElementById('undo');
-  const resetBtn = document.getElementById('reset');
+      function handleSetInitial() {
+        const n = parseInt(input);
+        if (!Number.isFinite(n) || n < 0) return alert('Enter a non-negative integer initial value');
+        pushHistory();
 
-  // render function
-  function render(){
-    grid.innerHTML = '';
-    const max = Math.max(...boxes, 1);
+        const newBoxes = initialTemplate.map((b,i) => {
+          const multiplier = Math.pow(2, i); // A=1, B=2, C=4, D=8
+          return {
+            ...b,
+            items: { [b.color]: n * multiplier }
+          };
+        });
+        setBoxes(cloneState(newBoxes));
+        setMaxTotal(prev => Math.max(prev, newBoxes.reduce((acc,b) => acc + Object.values(b.items).reduce((s,x)=>s+x,0), 0)));
+      }
 
-    boxes.forEach((val, i) => {
-      const meta = BOX_META[i];
-      const card = document.createElement('div');
-      card.className = 'card';
-      // token gets the tokenClass for per-box aesthetics
-      card.innerHTML = `
-        <div class="card-head">
-          <div style="display:flex;gap:10px;align-items:center">
-            <div class="badge">${meta.id}</div>
+      function applyChoice1() {
+        // Double all
+        pushHistory();
+        const newBoxes = boxes.map(b => {
+          const newItems = {};
+          for (const k of Object.keys(b.items)) newItems[k] = b.items[k] * 2;
+          return { ...b, items: newItems };
+        });
+        setBoxes(cloneState(newBoxes));
+        setMaxTotal(prev => Math.max(prev, totalAll * 2));
+      }
+
+      function applyChoice2() {
+        // Empty consecutive → push: A,B,C emptied and their balls pushed into D
+        pushHistory();
+        const newBoxes = cloneState(boxes);
+        const acc = {};
+        for (let i = 0; i < 3; i++) {
+          const items = newBoxes[i].items || {};
+          for (const color in items) acc[color] = (acc[color] || 0) + items[color];
+          newBoxes[i].items = {};
+        }
+        newBoxes[3].items = newBoxes[3].items || {};
+        for (const color in acc) newBoxes[3].items[color] = (newBoxes[3].items[color] || 0) + acc[color];
+        setBoxes(cloneState(newBoxes));
+        setMaxTotal(prev => Math.max(prev, Object.values(newBoxes).reduce((a,b)=>a + Object.values(b.items || {}).reduce((s,x)=>s+x,0),0)));
+      }
+
+      function applyChoice3() {
+        // Odd -> Even (A->B, C->D)
+        pushHistory();
+        const newBoxes = cloneState(boxes);
+        for (const from of [0,2]) {
+          const to = from + 1;
+          const items = newBoxes[from].items || {};
+          for (const color in items) newBoxes[to].items[color] = (newBoxes[to].items[color] || 0) + items[color];
+          newBoxes[from].items = {};
+        }
+        setBoxes(cloneState(newBoxes));
+      }
+
+      function undo() {
+        setHistory(h => {
+          if (h.length === 0) return h;
+          const last = h[h.length - 1];
+          const rest = h.slice(0, h.length - 1);
+          setBoxes(cloneState(last));
+          return rest;
+        });
+      }
+
+      function resetAll() {
+        pushHistory();
+        setBoxes(cloneState(initialTemplate));
+        setInput('');
+        setMaxTotal(0);
+      }
+
+      // totals per color across boxes
+      const totalsPerColor = useMemo(() => {
+        const acc = {};
+        for (const b of boxes) {
+          for (const color in b.items) acc[color] = (acc[color] || 0) + b.items[color];
+        }
+        return acc;
+      }, [boxes]);
+
+      return (
+        <div className="app">
+          <header>
+            <div className="logo">BB</div>
             <div>
-              <div class="box-name">Box ${meta.id}</div>
-              <div class="box-hint">${meta.label} balls</div>
+              <h1>BALL BOX GAME</h1>
+            </div>
+          </header>
+
+          <div className="description">
+            <strong><b>Description:</b></strong>
+            <ul style={{marginTop:8}}>
+              <li><strong>Choice 1:</strong> Double all</li>
+              <li><strong>Choice 2:</strong> Empty consecutive → push</li>
+              <li><strong>Choice 3:</strong> Odd → Even</li>
+            </ul>
+            <div style={{marginTop:6, color:'var(--muted)'}}></div>
+          </div>
+
+          <div className="controls">
+            <div className="input-box">
+              <label style={{color:'var(--muted)', fontWeight:700, marginRight:8}}>INITIAL</label>
+              <input type="number" value={input} onChange={e=>setInput(e.target.value)} placeholder="0" />
+              <button className="btn-set" onClick={handleSetInitial}>SET</button>
+            </div>
+
+            <div style={{display:'flex', gap:10}}>
+              <button className="btn-choice" onClick={applyChoice1}>CHOICE 1</button>
+              <button className="btn-choice" onClick={applyChoice2}>CHOICE 2</button>
+              <button className="btn-choice" onClick={applyChoice3}>CHOICE 3</button>
+            </div>
+
+            <div style={{marginLeft:'auto', display:'flex', gap:8}}>
+              <button className="btn-undo" onClick={undo} title="Undo last" disabled={history.length===0} style={{opacity: history.length ? 1 : 0.5}}>UNDO</button>
+              <button className="btn-reset" onClick={resetAll}>RESET</button>
             </div>
           </div>
-          <div style="color:var(--muted);font-size:13px">Box ${i+1}</div>
-        </div>
 
-        <div class="row">
-          <div class="token ${meta.tokenClass}" id="token-${i}">
-            <span class="value ${setFlags[i] ? 'important' : '' }" id="value-${i}">${val}</span>
-          </div>
-
-          <div class="progress-wrap">
-            <div class="progress-bg" aria-hidden>
-              <div id="bar-${i}" class="progress-bar" style="width:${Math.round((val/max)*100)}%"></div>
+          <div className="board">
+            <div style={{marginBottom:12, color:'var(--muted)'}}>
+              Total: <strong style={{color: 'var(--text)'}}>{totalAll}</strong> • Max: <strong style={{color:'var(--text)'}}>{maxTotal}</strong>
             </div>
-            <div class="meta"><div style="font-weight:700;color:var(--text)">${val} balls</div><div>${Math.round((val/max)*100)}%</div></div>
+
+            <div className="cards">
+              {boxes.map((b, idx) => {
+                const total = Object.values(b.items).reduce((s,x)=>s+x,0);
+                const percent = totalAll ? Math.round((total / totalAll) * 100) : 0;
+                // choose primary color for this box visual (if mixed, fallback to box.default color)
+                const firstColorKey = Object.keys(b.items)[0] || b.color;
+                const colorClass = COLORS[firstColorKey] ? COLORS[firstColorKey].cls : 'violet';
+                // pick css var for gradient
+                const cssVarName = COLORS[firstColorKey] ? COLORS[firstColorKey].cssVar : '--violet';
+                const gradient = `linear-gradient(90deg, var(${cssVarName}), rgba(255,255,255,0.06))`;
+
+                return (
+                  <div className="card" key={b.id}>
+                    <div className="top">
+                      <div style={{display:'flex',gap:12,alignItems:'center'}}>
+                        <div className="badge">{b.id}</div>
+                        <div>
+                          <div className="name">{b.title}</div>
+                          <div className="sub">{b.slot}</div>
+                        </div>
+                      </div>
+                      <div style={{textAlign:'right'}}>
+                        <div style={{color:'var(--muted)', fontSize:12}}>Total</div>
+                        <div style={{fontWeight:800, fontSize:16}}>{total}</div>
+                      </div>
+                    </div>
+
+                    <div className="ball-row">
+                      <div className={`big-ball ${colorClass}`}>{total}</div>
+
+                      <div className="progress-wrap">
+                        <div style={{display:'flex', alignItems:'center', justifyContent:'space-between'}}>
+                          <div className="total"> {total} balls </div>
+                          <div className="percent">{percent}%</div>
+                        </div>
+
+                        <div className="progress" aria-hidden>
+                          {/* the inner bar gets inline width and color based on the box color */}
+                          <i style={{ width: percent + '%', background: gradient }} />
+                        </div>
+
+                        <div className="color-list">
+                          {Object.entries(b.items).length === 0 && (
+                            <div className="color-item" style={{opacity:0.6}}>No balls</div>
+                          )}
+                          {Object.entries(b.items).map(([colKey, cnt]) => (
+                            <div className="color-item" key={colKey}>
+                              <span className={`badge ${COLORS[colKey]?.cls || 'violet'}`} style={{width:28,height:28,borderRadius:8,display:'inline-flex',alignItems:'center',justifyContent:'center',fontSize:12}}>
+                                {cnt}
+                              </span>
+                              <span style={{color:'var(--muted)'}}>{COLORS[colKey]?.label || colKey}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div style={{marginTop:18, display:'flex', gap:18, alignItems:'center', flexWrap:'wrap'}}>
+              <div style={{color:'var(--muted)'}}>Totals per color:</div>
+              {Object.values(COLORS).map(c => (
+                <div key={c.key} style={{display:'flex',gap:8,alignItems:'center', color:'var(--muted)'}}>
+                  <span className={`badge ${c.cls}`} style={{width:34,height:34,borderRadius:8,fontSize:14}}></span>
+                  <div style={{fontWeight:700}}>{c.label}: <span style={{color:'var(--text)'}}>{totalsPerColor[c.key] || 0}</span></div>
+                </div>
+              ))}
+            </div>
+
+            <footer className="summary">
+              Tip: press a Choice to apply the rule. Undo returns to the previous state. Reset clears the board.
+            </footer>
           </div>
         </div>
+      );
+    }
 
-        <div style="height:22px;">
-          ${ setFlags[i] ? '<span class="pill">SET</span>' : '' }
-        </div>
-      `;
-      grid.appendChild(card);
-    });
-
-    // update summary and undo state
-    const total = boxes.reduce((s,n)=>s+n,0);
-    const maxBox = Math.max(...boxes);
-    summaryText.textContent = `Total: ${total} • Max: ${maxBox}`;
-
-    undoBtn.disabled = history.length === 0;
-    undoBtn.style.opacity = history.length === 0 ? 0.5 : 1;
-  }
-
-  // simple pop animation
-  function animateToken(i){
-    const token = document.getElementById(`token-${i}`);
-    if(!token) return;
-    token.animate(
-      [{ transform: 'scale(0.96)' }, { transform: 'scale(1.04)' }, { transform: 'scale(1)' }],
-      { duration: 320, easing: 'ease-out' }
-    );
-  }
-
-  // history helpers
-  function pushHistory(){
-    // push a copy of current boxes
-    history.push([...boxes]);
-    if(history.length > MAX_HISTORY) history.shift(); // drop oldest if overflow
-  }
-  function undo(){
-    if(history.length === 0) return;
-    boxes = history.pop();
-    setFlags = [false,false,false,false];
-    render();
-  }
-
-  // actions (rules)
-  function setInitial(){
-    pushHistory();
-    const v = Number(initialInput.value) || 0;
-    // A = v, B = v*2, C = v*4, D = v*8
-    boxes = [v, v*2, v*4, v*8];
-    setFlags = boxes.map(x => x > 0);
-    render();
-    boxes.forEach((_,i)=>animateToken(i));
-    // clear set flags after 3s (visual confirmation)
-    setTimeout(()=>{ setFlags = [false,false,false,false]; render(); }, 3000);
-  }
-
-  function choice1(){
-    pushHistory();
-    boxes = boxes.map(x => x * 2);
-    setFlags = [false,false,false,false];
-    render();
-    boxes.forEach((_,i)=>animateToken(i));
-  }
-
-  function choice2(){
-    pushHistory();
-    const old = [...boxes];
-    boxes = [0, old[0], old[1], old[2] + old[3]];
-    setFlags = [false,false,false,false];
-    render();
-    boxes.forEach((_,i)=>animateToken(i));
-  }
-
-  function choice3(){
-    pushHistory();
-    const old = [...boxes];
-    boxes = [0, old[0] + old[1], 0, old[2] + old[3]];
-    setFlags = [false,false,false,false];
-    render();
-    boxes.forEach((_,i)=>animateToken(i));
-  }
-
-  function resetAll(){
-    pushHistory();
-    boxes = [0,0,0,0];
-    setFlags = [false,false,false,false];
-    initialInput.value = '';
-    render();
-  }
-
-  // button wiring
-  setBtn.addEventListener('click', setInitial);
-  c1.addEventListener('click', choice1);
-  c2.addEventListener('click', choice2);
-  c3.addEventListener('click', choice3);
-  undoBtn.addEventListener('click', undo);
-  resetBtn.addEventListener('click', resetAll);
-
-  // allow Enter to trigger Set
-  initialInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') setInitial(); });
-
-  // initial render (all zeros)
-  render();
-</script>
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
 </body>
 </html>
